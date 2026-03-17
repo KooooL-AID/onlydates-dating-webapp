@@ -1,0 +1,115 @@
+.swipe-interface {
+  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.swipe-card-container {
+  touch-action: pan-x pan-y;
+  user-select: none;
+  cursor: grab;
+  position: relative;
+  z-index: 1;
+}
+
+.swipe-card-container:active {
+  cursor: grabbing;
+}
+
+.swipe-actions {
+  margin-bottom: 30px;
+}
+
+.match-card-image {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Animation for swipe direction indicators */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.swipe-indicator {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 80px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 2;
+  animation: pulse 1s infinite;
+}
+
+.swipe-indicator.left {
+  left: 20px;
+  color: #ff4d4d;
+}
+
+.swipe-indicator.right {
+  right: 20px;
+  color: #ff6b9b;
+}
+
+.swipe-indicator.up {
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #ffbb00;
+}
+
+/* Show indicator when swiping */
+.swiping-left .swipe-indicator.left,
+.swiping-right .swipe-indicator.right,
+.swiping-up .swipe-indicator.up {
+  opacity: 0.8;
+}
+
+/* Profile card styles */
+.profile-card {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.profile-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.profile-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  color: white;
+  padding: 20px;
+}
+
+.match-tabs .nav-link {
+  border-radius: 20px;
+  padding: 10px 20px;
+  margin: 0 5px;
+  transition: all 0.3s ease;
+}
+
+.match-tabs .nav-link.active {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+}
